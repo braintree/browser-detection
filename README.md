@@ -7,13 +7,10 @@ A utility for detecting browser support for Braintree libs.
 Import the named exports you need from the package entrypoint:
 
 ```js
-import {
-  isAndroid,
-  isIos,
-} from "@braintree/browser-detection";
+import { isAndroid, isIos } from "@braintree/browser-detection";
 
-console.log('Android', isAndroid());
-console.log('iOS', isIos());
+console.log("Android", isAndroid());
+console.log("iOS", isIos());
 ```
 
 ### Notes on isIpadOs
@@ -47,42 +44,18 @@ Run the unit tests:
 npm test
 ```
 
-### Playwright Integration Tests
+### Integration Tests
 
-The library includes Playwright tests that verify browser detection functions in real browsers. Both versions start a static file server which injects the browser-detection code into an html file to verify the userAgent. These tests are written per-platform, e.g. `windows.spec.ts`, and all capabilities can be seen at [capabilities.json](./src/__tests__/helpers/capabilities.json).
+The library includes [Vitest Browser Mode](https://vitest.dev/guide/browser/) tests that verify browser detection functions in real browsers. Vitest uses Playwright to run the tests directly in Chromium, Firefox, and WebKit. The tests are written in a single file, [browser-detection.spec.ts](./src/__tests__/integration/browser-detection.spec.ts), and all browsers can be seen at [vitest.browser.config.ts](./vitest.browser.config.ts). WebKit only runs on macOS.
 
-#### BrowserStack Testing
-
-Run tests on real Windows browsers (Chrome, Firefox, Edge) via tunneling with a local BrowserStack:
+Install the Playwright browsers once (WebKit is only needed on macOS):
 
 ```sh
-npm run test:playwright
+npx playwright install chromium firefox webkit
 ```
 
-Configuration is at `src/__tests__/playwright/windows/playwright.browserstack.windows.ts`.
-
-#### Local Testing
-
-Run tests locally using your installed browsers:
+Then run the integration tests:
 
 ```sh
-# Headless mode
-npm run test:playwright:local
-
-# Headed mode (shows browser UI)
-npm run test:playwright:local:headed
+npm run test:integration
 ```
-
-The local tests are configured to run tests in Chromium and Firefox. Configuration is at `src/__tests__/playwright/windows/playwright.local.ts`.
-
-**Setup:**
-
-1. Copy `example.env` to `.env`
-2. Add your BrowserStack credentials:
-
-   ```env
-   BROWSERSTACK_USERNAME=your_username
-   BROWSERSTACK_ACCESS_KEY=your_access_key
-   ```
-
-The BrowserStack tests connect to remote browsers and verify detection accuracy across different browser versions and platforms.

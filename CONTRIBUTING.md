@@ -38,7 +38,7 @@ Flaky tests are any test that passes and fails intermittently without code chang
 
 #### Detection
 
-- **Automatic retries**: Jest unit tests can be configured to automatically retry on failure via `jest.retryTimes()`. Playwright integration tests (where applicable) have retries configured per-project. A test that fails once but passes on retry can be considered as potentially flaky.
+- **Automatic retries**: Jest unit tests can be configured to automatically retry on failure via `jest.retryTimes()`. Vitest browser integration tests can be configured to retry via the `retry` option in `vitest.browser.config.ts`. A test that fails once but passes on retry can be considered as potentially flaky.
 - **Repeat failures**: If a test fails intermittently across multiple CI runs or PRs, it should be reported by opening a GitHub issue with the `flaky-test` label. Include the test name, file path, failure frequency, and any relevant error output.
 
 #### Quarantine

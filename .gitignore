@@ -2,12 +2,4 @@ node_modules
 coverage
 dist
 .env
-
-# Playwright
-test-results/
-playwright-report/
-blob-report/
-playwright/.cache/
-playwright/.auth/
-local.log
-coverage/
+.vitest/
